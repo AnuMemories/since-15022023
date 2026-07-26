@@ -1,0 +1,8 @@
+.fade-out { animation: fadeOut 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.fade-in { animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes fadeOut { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.95); visibility: hidden; } }
+@keyframes fadeIn { 0% { opacity: 0; transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
+.shake { animation: shake 0.4s ease-in-out; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+@keyframes pulseGlow { 0% { box-shadow: 0 0 15px rgba(0, 210, 255, 0.2); } 50% { box-shadow: 0 0 30px rgba(0, 210, 255, 0.5); } 100% { box-shadow: 0 0 15px rgba(0, 210, 255, 0.2); } }
+.highlight { animation: pulseGlow 3s infinite; }

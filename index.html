@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#030712">
+    <meta name="description" content="A premium memory counter dedicated to Anamika.">
+    <title>Since 15 February 2023</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div id="canvas-container">
+        <canvas id="stars-canvas"></canvas>
+        <canvas id="rain-canvas"></canvas>
+    </div>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Lock Screen Section -->
+    <section id="lock-screen" class="screen active">
+        <div class="glass-card lock-card">
+            <div class="lock-header">
+                <div class="heart-badge">💔</div>
+                <h2 class="date-highlight">15 February 2023</h2>
+                <p class="subtitle">The Day Everything Changed</p>
+            </div>
+            <form id="lock-form" onsubmit="return false;">
+                <div class="input-group">
+                    <input type="password" id="password-input" placeholder="Enter Password..." autocomplete="off">
+                    <button type="button" id="toggle-password" class="icon-btn" aria-label="Show Password">👁️</button>
+                </div>
+                <p id="error-msg" class="error-text"></p>
+                <button type="submit" id="unlock-btn" class="btn-primary">Unlock Memories</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Main Screen Section -->
+    <main id="main-screen" class="screen hidden">
+        <div class="container">
+            <header class="main-header glass-card">
+                <span class="status-tag">Live Counter</span>
+                <h1>Time Without Anamika</h1>
+                <p class="tagline">Counting every second since the moment you left.</p>
+            </header>
+
+            <section class="counter-section">
+                <div class="counter-grid primary-grid">
+                    <div class="glass-card counter-box">
+                        <span id="years" class="counter-value">00</span>
+                        <span class="counter-label">Years</span>
+                    </div>
+                    <div class="glass-card counter-box">
+                        <span id="months" class="counter-value">00</span>
+                        <span class="counter-label">Months</span>
+                    </div>
+                    <div class="glass-card counter-box">
+                        <span id="days" class="counter-value">00</span>
+                        <span class="counter-label">Days</span>
+                    </div>
+                    <div class="glass-card counter-box">
+                        <span id="hours" class="counter-value">00</span>
+                        <span class="counter-label">Hours</span>
+                    </div>
+                    <div class="glass-card counter-box">
+                        <span id="minutes" class="counter-value">00</span>
+                        <span class="counter-label">Minutes</span>
+                    </div>
+                    <div class="glass-card counter-box highlight">
+                        <span id="seconds" class="counter-value">00</span>
+                        <span class="counter-label">Seconds</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="aggregates-section">
+                <h3 class="section-title">Total Breakdown</h3>
+                <div class="counter-grid secondary-grid">
+                    <div class="glass-card mini-box">
+                        <span id="total-days" class="mini-value">0</span>
+                        <span class="mini-label">Total Days</span>
+                    </div>
+                    <div class="glass-card mini-box">
+                        <span id="total-hours" class="mini-value">0</span>
+                        <span class="mini-label">Total Hours</span>
+                    </div>
+                    <div class="glass-card mini-box">
+                        <span id="total-minutes" class="mini-value">0</span>
+                        <span class="mini-label">Total Minutes</span>
+                    </div>
+                    <div class="glass-card mini-box">
+                        <span id="total-seconds" class="mini-value">0</span>
+                        <span class="mini-label">Total Seconds</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quote-section">
+                <div class="glass-card quote-card">
+                    <span class="quote-mark">“</span>
+                    <p class="quote-text">Some people leave, but their absence stays forever. Time moves on, but February 15 remains still inside my heart.</p>
+                    <span class="quote-author">— Forever Yours</span>
+                </div>
+            </section>
+
+            <section class="timeline-section">
+                <h3 class="section-title">Memory Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="glass-card timeline-content">
+                            <span class="time-stamp">15 Feb 2023</span>
+                            <h4>The Final Chapter</h4>
+                            <p>The day we walked our separate paths. Silence replaced every promise.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="glass-card timeline-content">
+                            <span class="time-stamp">15 Feb 2024</span>
+                            <h4>365 Days of Silence</h4>
+                            <p>One complete year of learning how to breathe in a world without your voice.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="glass-card timeline-content">
+                            <span class="time-stamp">Present Day</span>
+                            <h4>The Infinite Echo</h4>
+                            <p>The counter keeps ticking, carrying the weight of memories that never fade.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                <p>Designed with pain & memories • Since 15.02.2023</p>
+            </footer>
+        </div>
+    </main>
+
+    <script src="js/counter.js"></script>
+    <script src="js/rain.js"></script>
+    <script src="js/stars.js"></script>
+    <script src="js/effects.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('SW Registered'))
+                    .catch(err => console.log('SW Registration Failed: ', err));
+            });
+        }
+    </script>
+</body>
+</html>
